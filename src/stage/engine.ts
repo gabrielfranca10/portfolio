@@ -94,7 +94,7 @@ void main(){
   gl_FragColor = vec4(vC.rgb, a);
 }`;
 
-type Section = { el: HTMLElement; key: string; shape: ShapeName; top: number };
+type Section = { el: HTMLElement; demo: boolean; key: string; shape: ShapeName; top: number };
 
 export class StageEngine {
   private renderer: THREE.WebGLRenderer;
@@ -187,7 +187,7 @@ export class StageEngine {
     this.mat.uniforms.uAspect.value = this.w / this.h;
     this.sections = [...document.querySelectorAll<HTMLElement>("[data-stage]")].map((el) => {
       const key = el.dataset.stage!;
-      return { el, key, shape: key.split(":")[0] as ShapeName, top: el.getBoundingClientRect().top + scrollY };
+      return { el, demo: !!el.querySelector(".scene-demo"), key, shape: key.split(":")[0] as ShapeName, top: el.getBoundingClientRect().top + scrollY };
     });
     this.labels = [...document.querySelectorAll<HTMLElement>("[data-anchor]")].map((el) => {
       const [shape, key] = el.dataset.anchor!.split(":");
@@ -264,6 +264,14 @@ export class StageEngine {
     this.burst = this.still ? 0 : 1;
   };
 
+  /** No desktop, a forma some enquanto o vídeo da cena sobe por cima dela (mesmo trecho de scroll de Scenes.tsx) */
+  private fade(sec: Section) {
+    if (!sec.demo || !matchMedia("(min-width: 900px)").matches) return 1;
+    if (this.still) return 0;
+    const t = Math.max(0, Math.min(1, ((scrollY - sec.top) / this.h - 0.27) / 0.33));
+    return 1 - t * t * (3 - 2 * t);
+  }
+
   private current() {
     const y = scrollY;
     const s = this.sections;
@@ -298,6 +306,7 @@ export class StageEngine {
     if (this.ptrT.x < 2) this.ptr.lerp(this.ptrT, k);
     this.pushV += ((this.ptrT.x < 2 && !this.still ? 1 : 0) - this.pushV) * k;
 
+    const [fa, fb] = [this.fade(a), this.fade(b)];
     const u = this.mat.uniforms;
     (u.uLight.value as THREE.Vector3).lerp(this.lightT, k * 0.6);
     this.matrix(this.mA, a);
@@ -310,8 +319,8 @@ export class StageEngine {
     // sem animação, o mar ficaria parado atrás do texto dos clientes
     // em telas estreitas os pontos cruzam o texto: ficam quase transparentes no meio da troca
     const dim = this.tall ? 1 - 0.8 * Math.sin(Math.PI * Math.min(1, m * 1.15)) : 1;
-    u.uAlphaA.value = dim * (this.still && pa.wave ? 0 : pa.alpha);
-    u.uAlphaB.value = dim * (this.still && pb.wave ? 0 : pb.alpha);
+    u.uAlphaA.value = dim * (this.still && pa.wave ? 0 : pa.alpha) * fa;
+    u.uAlphaB.value = dim * (this.still && pb.wave ? 0 : pb.alpha) * fb;
     u.uPush.value = this.pushV;
     u.uBurst.value = this.burst;
     u.uIntro.value = 1 - Math.pow(1 - this.intro, 3);
@@ -330,7 +339,7 @@ export class StageEngine {
     // rótulos presos a pontos da forma
     for (const l of this.labels) {
       const side = l.shape === a.shape ? 1 - m * 4 : l.shape === b.shape ? m * 4 - 3 : 0;
-      const o = Math.max(0, Math.min(1, side));
+      const o = Math.max(0, Math.min(1, side)) * (l.shape === a.shape ? fa : fb);
       l.el.style.opacity = String(o);
       if (!o) continue;
       const anchor = getShape(l.shape, this.N).anchors?.[l.key];

@@ -157,6 +157,8 @@ export function Face({ className, decorative }: { className: string; decorative?
     <div className={className}>
       <svg ref={face} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax meet" role="img" aria-label={decorative ? undefined : t(hero.portrait)} aria-hidden={decorative}>
         <image href="./gabriel-3d.webp" width={W} height={H} />
+        {/* camada solta: apague esta linha para tirar os fones */}
+        <image href="./retrato/fones.webp" width={W} height={H} />
         {EYES.map((eye) => (
           <g key={eye.id}>
             <mask id={`${uid}olho-${eye.id}`} maskUnits="userSpaceOnUse" x="205" y="545" width="530" height="110">
