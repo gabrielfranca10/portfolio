@@ -12,6 +12,7 @@ type Pose = { x: number; y: number; r: number; rx: number; ry: number; rz: numbe
 const base = { rx: 0, ry: 0, rz: 0, alpha: 1, wave: 0, spin: 0 };
 const WIDE: Record<string, Pose> = {
   mar: { ...base, x: 0.5, y: 1.05, r: 0.72, rx: 0.17, alpha: 0.6, wave: 1 },
+  maca: { ...base, x: 0.27, y: 0.56, r: 0.4, rx: 0.42, rz: -0.12, ry: 0.4 },
   rosto: { ...base, x: 0.73, y: 0.56, r: 0.5, ry: -0.42, rx: 0.06 },
   labirinto: { ...base, x: 0.275, y: 0.475, r: 0.36, rx: 0.98, ry: 0.42 },
   rede: { ...base, x: 0.735, y: 0.56, r: 0.38, rx: 0.2, ry: -0.5 },
@@ -21,6 +22,7 @@ const WIDE: Record<string, Pose> = {
 };
 const TALL: Record<string, Pose> = {
   mar: { ...base, x: 0.5, y: 1.0, r: 0.9, rx: 0.2, alpha: 0, wave: 1 },
+  maca: { ...base, x: 0.5, y: 0.3, r: 0.37, rx: 0.42, rz: -0.12, ry: 0.4 },
   rosto: { ...base, x: 0.5, y: 0.305, r: 0.42, ry: -0.42, rx: 0.04 },
   labirinto: { ...base, x: 0.5, y: 0.29, r: 0.36, rx: 0.98, ry: 0.5 },
   rede: { ...base, x: 0.5, y: 0.305, r: 0.36, rx: 0.2, ry: -0.5 },

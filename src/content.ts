@@ -149,9 +149,10 @@ export const cases: Case[] = [
 
 export type Scene = {
   id: string;
-  shape: "rosto" | "labirinto" | "rede" | "alfaia";
-  field: "vermelho" | "amarelo" | "verde" | "tinta";
+  shape: "maca" | "rosto" | "labirinto" | "rede" | "alfaia";
+  field: "azul" | "vermelho" | "amarelo" | "verde" | "tinta";
   side: "left" | "right"; // lado do texto
+  badge?: Text;
   name: Text;
   kind: Text;
   lead: Text;
@@ -162,6 +163,43 @@ export type Scene = {
 };
 
 export const scenes: Scene[] = [
+  {
+    id: "nutrichoice",
+    shape: "maca",
+    field: "azul",
+    side: "right",
+    badge: { pt: "Selecionado para a Mostra Tech Design da CESAR School", en: "Selected for CESAR School's Mostra Tech Design" },
+    name: { pt: "NutriChoice", en: "NutriChoice" },
+    kind: { pt: "CESAR School, fevereiro a junho de 2025", en: "CESAR School, February to June 2025" },
+    lead: {
+      pt: "Plataforma que transforma um questionário sobre objetivo, restrições e rotina em um cardápio personalizado.",
+      en: "A platform that turns a questionnaire about goals, restrictions and routine into a personalized meal plan.",
+    },
+    points: [
+      {
+        pt: "Django e PostgreSQL, com registro de peso, água e calorias",
+        en: "Django and PostgreSQL, with weight, water and calorie tracking",
+      },
+      {
+        pt: "Deploy contínuo no Azure com GitHub Actions e testes E2E com Cypress",
+        en: "Continuous deployment to Azure with GitHub Actions and E2E tests with Cypress",
+      },
+      { pt: "Equipe de seis pessoas, com Scrum no Jira e programação em par", en: "Team of six, with Scrum in Jira and pair programming" },
+    ],
+    part: {
+      pt: "fui quem mais contribuiu, com mais de 230 dos 322 commits.",
+      en: "I was the top contributor, with over 230 of its 322 commits.",
+    },
+    url: "https://github.com/gabrielfranca10/projeto-nutri-choice",
+    media: {
+      src: "./projetos/nutrichoice.mp4",
+      poster: "./projetos/nutrichoice.webp",
+      width: 1280,
+      height: 800,
+      alt: { pt: "NutriChoice: questionário preenchido e cardápio gerado a partir das respostas", en: "NutriChoice: filling in the questionnaire and getting a meal plan from the answers" },
+      note: { pt: "Com perfil fictício", en: "With a fictional profile" },
+    },
+  },
   {
     id: "hofpro",
     shape: "rosto",
@@ -351,27 +389,6 @@ export const others: Other[] = [
     links: [{ href: "https://github.com/gabrielfranca10/pricepilot", label: ui.code }],
   },
   {
-    id: "nutrichoice",
-    name: { pt: "NutriChoice", en: "NutriChoice" },
-    what: { pt: "Plataforma web em Django", en: "Web platform in Django" },
-    when: { pt: "Fev. a jun. 2025", en: "Feb to Jun 2025" },
-    points: [
-      {
-        pt: "Selecionado para apresentação na Mostra Tech da CESAR School",
-        en: "Selected to be presented at CESAR School's Mostra Tech",
-      },
-      {
-        pt: "Azure SQL Database, deploy contínuo com GitHub Actions e testes E2E com Cypress",
-        en: "Azure SQL Database, continuous deployment with GitHub Actions and E2E tests with Cypress",
-      },
-      {
-        pt: "Scrum com Jira e programação em par. Sou autor de mais de 230 dos 322 commits",
-        en: "Scrum with Jira and pair programming. I wrote over 230 of its 322 commits",
-      },
-    ],
-    links: [{ href: "https://github.com/gabrielfranca10/projeto-nutri-choice", label: ui.code }],
-  },
-  {
     id: "leads",
     name: { pt: "Leads Automation", en: "Leads Automation" },
     what: { pt: "Prospecção automatizada", en: "Automated prospecting" },
@@ -499,7 +516,7 @@ export const groups: Group[] = [
     name: { pt: "Banco de dados", en: "Databases" },
     level: { pt: "PostgreSQL e SQL intermediário, Prisma e Supabase básico", en: "Intermediate PostgreSQL and SQL, basic Prisma and Supabase" },
     items: [
-      { name: "PostgreSQL", used: [P.hof, P.pet, P.price] },
+      { name: "PostgreSQL", used: [P.nutri, P.hof, P.pet, P.price] },
       { name: "SQL", used: [P.pet, P.nutri] },
       { name: "Prisma", used: [P.hof, P.price] },
       { name: "Supabase", used: [P.eguren] },

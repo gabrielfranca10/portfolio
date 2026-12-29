@@ -11,7 +11,7 @@ export type Shape = {
   c: Float32Array;
   anchors?: Record<string, Vec>;
 };
-export type ShapeName = "bola" | "mar" | "rosto" | "labirinto" | "rede" | "alfaia" | "nada";
+export type ShapeName = "bola" | "mar" | "rosto" | "labirinto" | "rede" | "alfaia" | "maca" | "nada";
 
 export const COLORS = {
   azul: "#1737d6",
@@ -423,6 +423,49 @@ function alfaia(N: number): Shape {
   return s;
 }
 
+/* ---------- maçã: o NutriChoice ---------- */
+function maca(N: number): Shape {
+  // perfil girado em torno do eixo y, com covinha em cima e embaixo
+  const at = (t: number, a: number): Vec => {
+    const r = Math.sin(t) * (0.8 + 0.13 * Math.cos(t));
+    const y = 0.74 * Math.cos(t);
+    const dip = y > 0 ? 0.36 * Math.exp(-((r / 0.24) ** 2)) : -0.16 * Math.exp(-((r / 0.2) ** 2));
+    const lobes = y < 0 ? 1 + 0.035 * Math.cos(a * 5) * -y : 1;
+    return [Math.cos(a) * r * lobes, y - dip, Math.sin(a) * r * lobes];
+  };
+  const skin: Prim = {
+    weight: 9,
+    at: (_u, _v, i, count) => {
+      const t = Math.acos(1 - (2 * (i + 0.5)) / count);
+      const a = i * Math.PI * (3 - Math.sqrt(5));
+      const p = at(t, a);
+      const [q, w] = [at(t + 0.01, a), at(t, a + 0.01)];
+      const [e, f] = [q.map((x, k) => x - p[k]) as Vec, w.map((x, k) => x - p[k]) as Vec];
+      const n = norm([f[1] * e[2] - f[2] * e[1], f[2] * e[0] - f[0] * e[2], f[0] * e[1] - f[1] * e[0]]);
+      // amarelo perto do cabinho, escorrendo em riscos
+      const streak = Math.max(0, Math.cos(t) - 0.35 + 0.16 * Math.sin(a * 9));
+      return { p, n, solid: 1, c: lerp(FOGO, C.amarelo, Math.min(1, streak * 1.5)), flow: 0 };
+    },
+  };
+  const stem: Prim = {
+    weight: 0.35,
+    at: (u, v) => {
+      const b = u * Math.PI * 2;
+      return { p: [v * v * 0.12 + Math.cos(b) * 0.032, 0.38 + v * 0.56, Math.sin(b) * 0.032], n: [Math.cos(b), 0, Math.sin(b)], solid: 1, c: C.branco, flow: 0 };
+    },
+  };
+  const leaf: Prim = {
+    weight: 0.9,
+    at: (u, v) => {
+      const w = Math.sin(Math.PI * u) * 0.17 * (v * 2 - 1);
+      return { p: [0.08 + u * 0.56, 0.78 + 0.26 * Math.sin(u * 2.2) - Math.abs(w) * 0.25, w + u * 0.12], n: norm([-0.2, 1, 0.35]), solid: 0, c: MATA, flow: 0 };
+    },
+  };
+  const s = fromPrims([skin, stem, leaf], N, 13);
+  for (let i = 1; i < s.p.length; i += 3) s.p[i] -= 0.08;
+  return s;
+}
+
 /* ---------- nada: poeira que some atrás do conteúdo ---------- */
 function nada(N: number): Shape {
   const rand = rng(2);
@@ -433,7 +476,7 @@ function nada(N: number): Shape {
   return pack(dots, N, 2);
 }
 
-const builders: Record<ShapeName, (n: number) => Shape> = { bola, mar, rosto, labirinto, rede, alfaia, nada };
+const builders: Record<ShapeName, (n: number) => Shape> = { bola, mar, rosto, labirinto, rede, alfaia, maca, nada };
 const cache = new Map<string, Shape>();
 export function getShape(name: ShapeName, N: number): Shape {
   const id = `${name}:${N}`;

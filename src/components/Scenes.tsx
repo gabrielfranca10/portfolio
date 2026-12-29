@@ -31,6 +31,7 @@ export function Scenes() {
         <section key={s.id} id={s.id} className={`scene field-${s.field}`} data-stage={s.shape} data-side={s.side} aria-labelledby={`${s.id}-t`}>
           <div className="scene-pin">
             <div className="scene-text over">
+              {s.badge && <p className="scene-badge">{t(s.badge)}</p>}
               <h2 id={`${s.id}-t`}>{t(s.name)}</h2>
               <p className="scene-kind">{t(s.kind)}</p>
               <p className="scene-lead">{t(s.lead)}</p>
