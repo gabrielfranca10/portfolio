@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
-import { hero, links } from "../content";
+import { hero } from "../content";
 import { useLang, useReducedMotion } from "../hooks";
+import { CvMenu } from "./CvMenu";
 import { Face } from "./Face";
 
 export function Hero() {
@@ -45,9 +46,7 @@ export function Hero() {
           <a className="btn btn-frevo" href="#projetos">
             {t(hero.projects)}
           </a>
-          <a className="btn btn-line" href={links.curriculo} download>
-            {t(hero.cv)}
-          </a>
+          <CvMenu up />
         </div>
       </div>
     </section>

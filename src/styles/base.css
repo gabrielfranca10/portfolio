@@ -151,6 +151,34 @@ button {
 .field-amarelo .btn-field:hover { background: var(--branco); color: var(--tinta); }
 .field-tinta .btn-field:hover { background: var(--amarelo); color: var(--tinta); }
 
+/* escolha do currículo */
+.cv { position: relative; }
+.cv-list {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  padding: 6px;
+  border-radius: 22px;
+  background: var(--branco);
+  color: var(--tinta);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
+}
+.cv[data-up="true"] .cv-list { top: auto; bottom: calc(100% + 10px); }
+.cv-list a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 18px;
+  border-radius: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cv-list a:hover,
+.cv-list a:focus-visible { background: var(--amarelo); }
+
 .facts {
   display: grid;
   gap: 0.7em;

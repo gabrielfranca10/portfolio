@@ -8,8 +8,12 @@ export const links = {
   email: "francagabriel285@gmail.com",
   github: "https://github.com/gabrielfranca10",
   linkedin: "https://www.linkedin.com/in/gabriel-pernambuco-/",
-  curriculo: "./curriculo-gabriel-franca.pdf",
 };
+
+export const cvs: { href: string; label: Text }[] = [
+  { href: "./curriculo-gabriel-franca.pdf", label: { pt: "Vaga full stack", en: "Full stack role" } },
+  { href: "./curriculo-gabriel-franca-backend.pdf", label: { pt: "Vaga backend", en: "Backend role" } },
+];
 
 export const ui = {
   nav: [

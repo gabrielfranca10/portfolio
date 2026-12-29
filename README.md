@@ -23,7 +23,7 @@ npm run dev
 | Retrato 3D da abertura | `public/gabriel-3d.webp` (os olhos que seguem o mouse ficam em `public/retrato` e `src/components/Face.tsx`) |
 | Vídeos dos projetos | `public/projetos` |
 | Prints dos sites de clientes | `public/telas` |
-| Currículo do botão de download | `public/curriculo-gabriel-franca.pdf` |
+| Currículos do botão de download | `public/curriculo-gabriel-franca.pdf` (full stack) e `public/curriculo-gabriel-franca-backend.pdf` |
 
 ## Como o corpo de pontos funciona
 

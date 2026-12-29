@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { contact, hero, links } from "../content";
+import { contact, links } from "../content";
 import { useLang } from "../hooks";
+import { CvMenu } from "./CvMenu";
 import { Face } from "./Face";
 
 export function Contact() {
@@ -35,9 +36,7 @@ export function Contact() {
           <a className="btn btn-line" href={links.github} target="_blank" rel="noreferrer">
             GitHub
           </a>
-          <a className="btn btn-line" href={links.curriculo} download>
-            {t(hero.cv)}
-          </a>
+          <CvMenu />
         </div>
         <footer>{t(contact.foot)}</footer>
       </div>
