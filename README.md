@@ -33,6 +33,8 @@ O labirinto é gerado e resolvido no navegador (`src/stage/maze.ts`), com uma BF
 
 Quem usa "reduzir movimento" no sistema vê as mesmas formas paradas, e sem WebGL o site continua completo.
 
-## Antes de publicar
+## Publicação
 
-Em `index.html`, troque `./og.png` pelo endereço completo da imagem (por exemplo `https://seudominio.com/og.png`). Redes sociais só leem endereço absoluto.
+Cada push na `main` publica o site em https://gabrielfranca10.github.io/portfolio/ pelo GitHub Actions (`.github/workflows/deploy.yml`).
+
+Se o endereço mudar, troque também os links absolutos em `index.html` (`og:image`, `og:url` e `canonical`).
